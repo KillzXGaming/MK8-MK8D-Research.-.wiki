@@ -41,7 +41,7 @@ How kart bodies effect gliders.  Each column is a body, each row a glider
 How tires effect bodies.  Each column is a tire, each row a kart body.
 
 ### --- TIRP --
-The axel to assign to (0 - 20) to assign to the tire. Forms the position of the tires
+The axle rod to assign to (0 - 20) to assign to the tire. Forms the position of the tires
 
 ### --- DREF --
 Driver effects?
