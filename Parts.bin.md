@@ -8,7 +8,7 @@
 Note. All values generally will affect all karts and or bikes depending on the setting
 
 | Section| Value |
-| --- | --- | --- | --- |
+| --- | --- | 
 | A | Unknown | 
 | B | Height //Moves the kart position up/down like monster wheels do. |
 | C | Rotation in radians. Tilts the kart a bit | 
