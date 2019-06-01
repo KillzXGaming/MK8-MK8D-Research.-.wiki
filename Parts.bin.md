@@ -1,3 +1,5 @@
+A note. Rows are usually parts. Determining which part is which, it is in the same order as performance.bin parts. 
+
 ### -- DTOM --
  //Driver related??
 
