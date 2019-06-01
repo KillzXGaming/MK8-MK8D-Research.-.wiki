@@ -6,14 +6,14 @@
  
 ### --- TIRE --
 Note. All values generally will affect all karts and or bikes depending on the setting
- A - unk
- B - Height //Moves the kart position up/down like monster wheels do
- C - Rotation in radians. Tilts the kart a bit
- D - Offsets the wheels from karts (not bikes) by side. 
- E - unknown
- F - Offsets the wheels from karts (not bikes) by height. 
- G - Similar affect from F. Uncertain what is different. Possibly uses both to detmerine the right position
- H - unknown. Set to 1
+*  A - unk
+*  B - Height //Moves the kart position up/down like monster wheels do
+*  C - Rotation in radians. Tilts the kart a bit
+*  D - Offsets the wheels from karts (not bikes) by side. 
+*  E - unknown
+*  F - Offsets the wheels from karts (not bikes) by height. 
+*  G - Similar affect from F. Uncertain what is different. Possibly uses both to detmerine the right position
+*  H - unknown. Set to 1
  
 ### --- WING --
 Glider params
