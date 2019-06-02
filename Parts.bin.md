@@ -34,6 +34,12 @@ How drivers effect gliders. Each column is a glider, each row a driver
 ### --- BDTR --
 How the kart body effects tires . Each column is a body, each row a tire
 
+| Section| Value |
+| --- | --- | 
+| A | Scale X | 
+| B | Scale Y | 
+| C | Unknown | 
+
 ### --- BDWG --
 How kart bodies effect gliders.  Each column is a body, each row a glider
 
