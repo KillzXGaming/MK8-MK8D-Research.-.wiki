@@ -1,3 +1,5 @@
+Edit with [bin editor here](https://gitlab.com/Syroot/NintenTools.MarioKart8/-/tags/bin_editor_2.1.0).
+
 A note. Rows are usually parts. Determining which part is which, it is in the same order as performance.bin parts. 
 
 ### -- DTOM --
