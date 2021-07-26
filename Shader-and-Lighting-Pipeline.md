@@ -1,5 +1,7 @@
 
-## Lighting System
+# Lighting System
+
+### Diffuse Env Maps
 
 The game uses diffuse environment maps which is created at runtime. These consists of multiple light sources like ambient, directional and hemisphere lighting.
 
