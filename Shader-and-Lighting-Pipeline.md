@@ -3,6 +3,8 @@
 
 The game uses diffuse environment maps which is created at runtime. These consists of multiple light sources like ambient, directional and hemisphere lighting.
 
+These maps are generated with aamp parameters found in .bgenv using the bagllmap and course_area.baglenv files.
+
 ![](https://i.imgur.com/vODcDkD.png)
 
 The giant spherical light that is on top is the directional light. This light source is adjusted to produce the amount of light you see in a map. Night time maps will use lower values (0.5 - 1.1) and day time maps will use higher values (2.0+).
@@ -12,8 +14,6 @@ Hemisphere lighting is the base color under directional lighting. This one is us
 The hemi lighting can also influence things like shadow color.
 
 ![](https://i.imgur.com/xoagJC6.png)
-
-These maps are generated with aamp parameters found in .bgenv using the bagllmap and course_area.baglenv files.
 
 ### How they are assigned
 
