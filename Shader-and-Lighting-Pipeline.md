@@ -27,7 +27,7 @@ MK8 divides these into 3 types. diffuse##, diffuse_course##, and diffuse_effect#
 - diffuse used for everything else. These are assigned through collect area checks.
 
 The game uses the gsys_light_diffuse render info parameter to determine which one to assign to what material.
-If the object moves around, it uses gsys_areaenv_lightmap  from collect.genvres.
+If the object moves around, it uses gsys_areaenv_lightmap  from [collect.genvres](https://github.com/KillzXGaming/MK8-MK8D-Research.-/wiki/Shader-and-Lighting-Pipeline#areas-for-moving-objects).
 
 
 ## Areas for moving objects
