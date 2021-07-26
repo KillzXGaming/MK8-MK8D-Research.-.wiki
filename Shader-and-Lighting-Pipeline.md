@@ -23,7 +23,10 @@ Then it uses the bagllmap to load a list of light maps. Each light map has a lig
 MK8 divides these into 3 types. diffuse##, diffuse_course##, and diffuse_effect##. 
 
 - diffuse_course used by the course model.
+- diffuse_effect for particle effects.
 - diffuse used for everything else. These are assigned through collect area checks.
+
+
 
 ## Areas for moving objects
 
