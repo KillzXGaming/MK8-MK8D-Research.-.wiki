@@ -20,7 +20,7 @@ The hemi lighting can also influence things like shadow color.
 ### How they are assigned
 
 The game will load common/genv/Turbo_cmn.bgenv aamp parameters by default if a track does not have them. 
-Then it uses the bagllmap to load a list of light maps. Each light map has a light source which can be found in course_area.baglenv which gets assigned by name and type. Each light map is also assigned to an area number which determines when to use it.
+Then it uses the bagllmap to load a list of light maps. Each light map has a light source which can be found in course_area.baglenv which gets assigned by name and type. 
 
 MK8 divides these into 3 types. diffuse##, diffuse_course##, and diffuse_effect##. 
 
