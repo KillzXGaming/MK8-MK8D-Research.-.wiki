@@ -1,9 +1,30 @@
+# Game pipeline
+
+- Diffuse env maps maps are generated at load using aamp file parameters in .bgenv.
+- Cubemaps are generated at load using aamp files (.baglcube)
+- Color correction is generated with a 3D LUT texture using aamp files (.baglccr)
+
+During per frame drawing
+- Shadow projection for dynamic shadows are drawn for objects using dynamic casting.
+- Shadow projection for course is drawn to use for casting onto objects
+- All shadow maps are combined and unprojected onto one screen texture per texture channel.
+- Models are drawn into a gbuffer render pass which stores normals and depth information.
+- Using the gbuffer rendered texture, the normalized depth is calculated into a texture.
+- Using the gbuffer and normalized depth, light pre pass is calculated using spot, point and kart lightings.
+The light pre pass stores multiple array levels for different brightness.
+- Probe Light cubemaps are generated for any moving objects using the original diffuse env map they have and are stored per object.
+- The material pass is drawn rendering the bfres models. The shader uses the light pre pass, shader texture, diffuse env maps/probe env maps, reflection cube maps, and outputs it. 
+- Particle effects are drawn onto screen.
+- Bloom is prepared extracting brightness from the screen output with various parameters.
+- The bright bloom texture is then blurred in multiple passes and stored in multiple mip maps.
+- Final post effect with srgb/hdr, bloom, and color correction combined. 
 
 # Lighting System
 
+
 ### Diffuse Env Maps
 
-The game uses diffuse environment maps which is created at runtime. These consists of multiple light sources like ambient, directional and hemisphere lighting.
+The game uses diffuse environment maps which is created at runtime. These consists of multiple light sources like ambient, directional and hemisphere lighting. They make up the primary source of lighting for a course and can determine the overall color and brightness of the scene.
 
 These maps are generated with aamp parameters found in .bgenv using the bagllmap and course_area.baglenv files.
 
@@ -31,8 +52,19 @@ MK8 divides these into 3 types. diffuse##, diffuse_course##, and diffuse_effect#
 The game uses the **gsys_light_diffuse** render info parameter to determine which one to assign to what material.
 If the object moves around, it uses gsys_areaenv_lightmap  from [collect.genvres](https://github.com/KillzXGaming/MK8-MK8D-Research.-/wiki/Shader-and-Lighting-Pipeline#areas-for-moving-objects).
 
+### Probe Lighting
 
-## Areas for moving objects
+### Spot/Point Lighting
+
+### Baked Lighting
+
+
+
+## Shadows
+
+### Baked Shadows
+
+## Areas (for moving objects)
 
 The game uses a file in .bgenv called collect.genvres which is a model of various boxes. These store material data for area information which gets set when an object's position is inside a box. This can be things like cubemaps, diffuse env maps, bloom settings, etc.
 
