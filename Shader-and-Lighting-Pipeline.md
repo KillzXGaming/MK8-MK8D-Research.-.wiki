@@ -26,6 +26,8 @@ MK8 divides these into 3 types. diffuse##, diffuse_course##, and diffuse_effect#
 - diffuse_effect for particle effects.
 - diffuse used for everything else. These are assigned through collect area checks.
 
+The game uses the gsys_light_diffuse render info parameter to determine which one to assign to what material.
+If the object moves around, it uses gsys_areaenv_lightmap  from collect.genvres.
 
 
 ## Areas for moving objects
