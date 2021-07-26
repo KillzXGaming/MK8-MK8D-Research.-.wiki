@@ -32,11 +32,11 @@ If the object moves around, it uses gsys_areaenv_lightmap  from [collect.genvres
 
 ## Areas for moving objects
 
-An object can move and change between areas easily so to assign what area a model is in, the game tracks which box the position of the model is in.
+The game uses a file in .bgenv called collect.genvres which is a model of various boxes. These store material data for area information which gets set when an object's position is inside a box. This can be things like cubemaps, diffuse env maps, bloom settings, etc.
 
 ![](https://i.imgur.com/ac9UYka.png)
 
-The mesh box's material setting determine what area settings to use.
+The mesh box's material user data setting determine what area settings to use.
 
 - gsys_areaenv_lightmap (what light map to use in bagllmap)
 - gsys_areaenv_envmap (what cubemap to use in baglcube)
@@ -52,8 +52,10 @@ In render info:
 
 In material parameters:
 
-- gsys_area_env_index_diffuse (determines what area index to use. used when shader option enable_area_env_direct == 1)
-- gsys_area_env_data0 (additional env indices)
+If shader option parameter enable_area_env_direct = 1.
+- gsys_area_env_index_diffuse (determines what area index to use)
+Else it uses this parameter.
+- gsys_area_env_data0
 
 ## Reflection Cubemaps
 
@@ -62,7 +64,7 @@ These are made at runtime when the game loads.
 Models render into the cubemap based on the render info settings.
 
 - gsys_cube_map (if set to 1 it displays in cubemap)
-- gsys_cube_map_only(if set to 1 it does not appear in game and only in cubemap)
+- gsys_cube_map_only (if set to 1 it does not appear in game and only in cubemap)
 
 
 
