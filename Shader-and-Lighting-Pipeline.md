@@ -19,7 +19,7 @@ The light pre pass stores multiple array levels for different brightness.
 - The bright bloom texture is then blurred in multiple passes and stored in multiple mip maps.
 - Final post effect with srgb/hdr, bloom, and color correction combined. 
 
-![](https://i.imgur.com/H3FLtWJ.png)
+![](https://imgur.com/vUGui0F)
 
 # Lighting System
 
