@@ -1,24 +1,5 @@
 # Game pipeline
 
-- Diffuse env maps maps are generated at load using aamp file parameters in .bgenv.
-- Cubemaps are generated at load using aamp files (.baglcube)
-- Color correction is generated with a 3D LUT texture using aamp files (.baglccr)
-
-During per frame drawing
-- Shadow projection for dynamic shadows are drawn for objects using dynamic casting.
-- Shadow projection for course is drawn to use for casting onto objects
-- All shadow maps are combined and unprojected onto one screen texture per texture channel.
-- Models are drawn into a gbuffer render pass which stores normals and depth information.
-- Using the gbuffer rendered texture, the normalized depth is calculated into a texture.
-- Using the gbuffer and normalized depth, light pre pass is calculated using spot, point and kart lightings.
-The light pre pass stores multiple array levels for different brightness.
-- Probe Light cubemaps are generated for any moving objects using the original diffuse env map they have and are stored per object.
-- The material pass is drawn rendering the bfres models. The shader uses the light pre pass, shader texture, diffuse env maps/probe env maps, reflection cube maps, and outputs it. 
-- Particle effects are drawn onto screen.
-- Bloom is prepared extracting brightness from the screen output with various parameters.
-- The bright bloom texture is then blurred in multiple passes and stored in multiple mip maps.
-- Final post effect with srgb/hdr, bloom, and color correction combined. 
-
 ![](https://i.imgur.com/vUGui0F.png)
 
 # Lighting System
@@ -39,6 +20,30 @@ Hemisphere lighting is the base color under directional lighting. This one is us
 The hemi lighting can also influence things like shadow color.
 
 ![](https://i.imgur.com/xoagJC6.png)
+
+
+- Diffuse env maps maps are generated at load using aamp file parameters in .bgenv.
+- Cubemaps are generated at load using aamp files (.baglcube)
+- Color correction is generated with a 3D LUT texture using aamp files (.baglccr)
+
+During per frame drawing
+- Shadow projection for dynamic shadows are drawn for objects using dynamic casting.
+- Shadow projection for course is drawn to use for casting onto objects.
+- Models are drawn into a gbuffer render pass which stores normals and depth information.
+- Using the gbuffer rendered texture, the normalized depth is calculated into a texture.
+- Caustics are drawn using gbuffer linear depth and caustic textures.
+- All shadow maps are combined and unprojected onto one screen texture per texture channel.
+- Tire marks are created during kart movement using a tire marking texture and normalized linear depth.
+The tire mark outputs onto the same texture as the shadows using the alpha channel.
+- Using the gbuffer and normalized depth, light pre pass is calculated using spot, point and kart lightings.
+The light pre pass stores multiple array levels for different brightness.
+- Probe Light cubemaps are generated for any moving objects using the original diffuse env map they have and are stored per object.
+- The material pass is drawn rendering the bfres models. The shader uses the light pre pass, shader texture, diffuse env maps/probe env maps, reflection cube maps, and outputs it. 
+- Particle effects are drawn onto screen.
+- Bloom is prepared extracting brightness from the screen output with various parameters.
+- The bright bloom texture is then blurred in multiple passes and stored in multiple mip maps.
+- Final post effect with srgb/hdr, bloom, and color correction combined. 
+
 
 ### How they are assigned
 
