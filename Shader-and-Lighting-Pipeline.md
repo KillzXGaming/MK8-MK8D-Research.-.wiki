@@ -108,4 +108,31 @@ Models render into the cubemap based on the render info settings.
 - gsys_cube_map_only (if set to 1 it does not appear in game and only in cubemap)
 
 
+## Render Info
+
+- gsys_pass (if set to seal or xlu_water, draws over object)
+- gsys_cube_map (draw into cubemap or not)
+- gsys_cube_map_only (only display in cubemaps)
+- gsys_dynamic_reflection (draw into dynamic reflections using screen space reflections)
+- gsys_priority_hint (priority possibly for drawing order)
+- gsys_priority (priority order index)
+- gsys_light_diffuse (light map to display on material)
+
+
+
+Unused bake parameters probably set automatically by dev tools.
+- gsys_bake_group (the group the bake map was baked onto.
+- gsys_bake_texel_param (the texel param for baking.
+- gsys_bake_uv_unite (the uv set to bake onto.
+- gsys_bake_normal_map (to bake normal map lighting onto light map)
+- gsys_bake_emission_map (to bake emission map lighting onto light map)
+
+
+
+## Shader Options
+
+
+
+## Shader Parameters
+
 
